@@ -1,0 +1,67 @@
+# Default configuration for hybrid deep learning architecture project
+
+# Data configuration
+data:
+  dataset_type: "synthetic"  # synthetic, real
+  num_samples: 2000
+  sequence_length: 30
+  spatial_size: [32, 32]
+  input_channels: 1
+  num_classes: 2
+  noise_level: 0.1
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+
+# Model configuration
+model:
+  type: "cnn_lstm"  # cnn_lstm, cnn_transformer, multiscale, attention_fusion
+  cnn_filters: 64
+  lstm_hidden: 128
+  lstm_layers: 2
+  d_model: 128
+  nhead: 8
+  num_layers: 4
+  dropout: 0.3
+
+# Training configuration
+training:
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler_patience: 5
+  early_stopping_patience: 10
+  save_best: true
+  save_last: true
+
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "auc_roc", "auc_pr"]
+  save_predictions: true
+  plot_confusion_matrix: true
+  plot_metrics_comparison: true
+
+# System configuration
+system:
+  device: "auto"  # auto, cpu, cuda, mps
+  seed: 42
+  deterministic: true
+  checkpoint_dir: "checkpoints"
+  log_level: "INFO"
+  log_file: "logs/training.log"
+
+# Experiment tracking
+tracking:
+  use_wandb: false
+  use_tensorboard: true
+  experiment_name: "hybrid_deep_learning"
+  tags: ["hybrid", "cnn_lstm", "research"]
+
+# Safety and ethics
+safety:
+  disclaimer: "This is a research/educational project. Not for production use."
+  domain_warning: "Hybrid architectures require careful validation for specific applications."
+  bias_warning: "Models may exhibit biases present in training data."
